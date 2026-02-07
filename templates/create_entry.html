@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+
+{% block title %}Добавить запись - Дневник путешествий{% endblock %}
+
+{% block content %}
+<h2 class="mb-4">Добавить новое путешествие</h2>
+
+<div class="card">
+    <div class="card-body">
+        <form method="POST" enctype="multipart/form-data">
+            <div class="mb-3">
+                <label class="form-label">Название путешествия*</label>
+                <input type="text" class="form-control" name="title" required>
+            </div>
+            
+            <div class="mb-3">
+                <label class="form-label">Описание*</label>
+                <textarea class="form-control" name="description" rows="4" required></textarea>
+            </div>
+            
+            <div class="mb-3">
+                <label class="form-label">Местоположение*</label>
+                <input type="text" class="form-control" name="location" required>
+            </div>
+            
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        <label class="form-label">Широта</label>
+                        <input type="number" step="any" class="form-control" name="latitude">
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        <label class="form-label">Долгота</label>
+                        <input type="number" step="any" class="form-control" name="longitude">
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mb-3">
+                <label class="form-label">Изображение</label>
+                <input type="file" class="form-control" name="image" accept="image/*">
+            </div>
+            
+            <div class="mb-3">
+                <label class="form-label">Стоимость путешествия (руб.)</label>
+                <input type="number" step="0.01" class="form-control" name="travel_cost">
+            </div>
+            
+            <div class="mb-3">
+                <label class="form-label">Места культурного наследия (через запятую)</label>
+                <textarea class="form-control" name="heritage_sites" rows="2" placeholder="Эйфелева башня, Лувр, Колизей..."></textarea>
+            </div>
+            
+            <div class="mb-3">
+                <label class="form-label">Места для посещения (через запятую)</label>
+                <textarea class="form-control" name="places_to_visit" rows="2" placeholder="Парки, рестораны, музеи..."></textarea>
+            </div>
+            
+            <div class="row">
+                <div class="col-md-3">
+                    <div class="mb-3">
+                        <label class="form-label">Удобство передвижения (1-5)</label>
+                        <input type="number" min="1" max="5" class="form-control" name="mobility_rating">
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="mb-3">
+                        <label class="form-label">Безопасность (1-5)</label>
+                        <input type="number" min="1" max="5" class="form-control" name="safety_rating">
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="mb-3">
+                        <label class="form-label">Населенность (1-5)</label>
+                        <input type="number" min="1" max="5" class="form-control" name="popularity_rating">
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="mb-3">
+                        <label class="form-label">Растительность (1-5)</label>
+                        <input type="number" min="1" max="5" class="form-control" name="greenery_rating">
+                    </div>
+                </div>
+            </div>
+            
+            <button type="submit" class="btn btn-primary">Сохранить запись</button>
+            <a href="{{ url_for('dashboard') }}" class="btn btn-secondary">Отмена</a>
+        </form>
+    </div>
+</div>
+{% endblock %}

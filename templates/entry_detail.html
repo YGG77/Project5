@@ -1,0 +1,177 @@
+{% extends "base.html" %}
+
+{% block title %}{{ entry.title }} - Дневник путешествий{% endblock %}
+
+{% block content %}
+<div class="card">
+    {% if entry.image_filename %}
+        <img src="{{ url_for('static', filename='uploads/' + entry.image_filename) }}"
+             class="card-img-top" alt="{{ entry.title }}" style="max-height: 400px; object-fit: cover;">
+    {% endif %}
+
+    <div class="card-body">
+        <h1 class="card-title">{{ entry.title }}</h1>
+
+        <div class="mb-4">
+            <p class="text-muted">
+                <i class="fas fa-user"></i>
+                {% if entry.user_ref %}
+                    <a href="{{ url_for('user_profile', username=entry.user_ref.username) }}">
+                        {{ entry.user_ref.username }}
+                    </a>
+                {% else %}
+                    Неизвестный автор
+                {% endif %}
+                • <i class="fas fa-calendar"></i> {{ entry.created_at.strftime('%d.%m.%Y %H:%M') }}
+            </p>
+        </div>
+
+        <h5><i class="fas fa-map-marker-alt"></i> Местоположение</h5>
+        <p>{{ entry.location }}</p>
+
+        {% if entry.latitude and entry.longitude %}
+            <div class="alert alert-info">
+                <i class="fas fa-map-pin"></i>
+                Координаты: {{ entry.latitude }}, {{ entry.longitude }}
+            </div>
+        {% endif %}
+
+        <h5 class="mt-4">Описание</h5>
+        <p>{{ entry.description }}</p>
+
+        {% if entry.travel_cost %}
+            <div class="alert alert-success">
+                <h5><i class="fas fa-money-bill-wave"></i> Стоимость путешествия</h5>
+                <p class="mb-0"><strong>{{ entry.travel_cost }} руб.</strong></p>
+            </div>
+        {% endif %}
+
+        <div class="row mt-4">
+            {% if heritage_sites %}
+            <div class="col-md-6 mb-3">
+                <div class="card">
+                    <div class="card-header bg-warning text-white">
+                        <h5 class="mb-0"><i class="fas fa-landmark"></i> Места культурного наследия</h5>
+                    </div>
+                    <div class="card-body">
+                        <ul class="list-group list-group-flush">
+                            {% for site in heritage_sites %}
+                                <li class="list-group-item">{{ site }}</li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+
+            {% if places_to_visit %}
+            <div class="col-md-6 mb-3">
+                <div class="card">
+                    <div class="card-header bg-info text-white">
+                        <h5 class="mb-0"><i class="fas fa-map-signs"></i> Места для посещения</h5>
+                    </div>
+                    <div class="card-body">
+                        <ul class="list-group list-group-flush">
+                            {% for place in places_to_visit %}
+                                <li class="list-group-item">{{ place }}</li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+
+        {% if entry.mobility_rating or entry.safety_rating or entry.popularity_rating or entry.greenery_rating %}
+        <div class="row mt-4">
+            <div class="col-12">
+                <h5>Оценки</h5>
+                <div class="row text-center">
+                    {% if entry.mobility_rating %}
+                    <div class="col-md-3 mb-3">
+                        <div class="card h-100">
+                            <div class="card-body">
+                                <h6 class="card-title">Удобство передвижения</h6>
+                                <div class="text-warning">
+                                    {% for i in range(entry.mobility_rating) %}
+                                        <i class="fas fa-star"></i>
+                                    {% endfor %}
+                                    {% for i in range(5 - entry.mobility_rating) %}
+                                        <i class="far fa-star"></i>
+                                    {% endfor %}
+                                </div>
+                                <p class="mt-2">{{ entry.mobility_rating }}/5</p>
+                            </div>
+                        </div>
+                    </div>
+                    {% endif %}
+
+                    {% if entry.safety_rating %}
+                    <div class="col-md-3 mb-3">
+                        <div class="card h-100">
+                            <div class="card-body">
+                                <h6 class="card-title">Безопасность</h6>
+                                <div class="text-warning">
+                                    {% for i in range(entry.safety_rating) %}
+                                        <i class="fas fa-star"></i>
+                                    {% endfor %}
+                                    {% for i in range(5 - entry.safety_rating) %}
+                                        <i class="far fa-star"></i>
+                                    {% endfor %}
+                                </div>
+                                <p class="mt-2">{{ entry.safety_rating }}/5</p>
+                            </div>
+                        </div>
+                    </div>
+                    {% endif %}
+
+                    {% if entry.popularity_rating %}
+                    <div class="col-md-3 mb-3">
+                        <div class="card h-100">
+                            <div class="card-body">
+                                <h6 class="card-title">Населенность</h6>
+                                <div class="text-warning">
+                                    {% for i in range(entry.popularity_rating) %}
+                                        <i class="fas fa-star"></i>
+                                    {% endfor %}
+                                    {% for i in range(5 - entry.popularity_rating) %}
+                                        <i class="far fa-star"></i>
+                                    {% endfor %}
+                                </div>
+                                <p class="mt-2">{{ entry.popularity_rating }}/5</p>
+                            </div>
+                        </div>
+                    </div>
+                    {% endif %}
+
+                    {% if entry.greenery_rating %}
+                    <div class="col-md-3 mb-3">
+                        <div class="card h-100">
+                            <div class="card-body">
+                                <h6 class="card-title">Растительность</h6>
+                                <div class="text-warning">
+                                    {% for i in range(entry.greenery_rating) %}
+                                        <i class="fas fa-star"></i>
+                                    {% endfor %}
+                                    {% for i in range(5 - entry.greenery_rating) %}
+                                        <i class="far fa-star"></i>
+                                    {% endfor %}
+                                </div>
+                                <p class="mt-2">{{ entry.greenery_rating }}/5</p>
+                            </div>
+                        </div>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+
+    <div class="card-footer">
+        <a href="{{ url_for('view_entries') }}" class="btn btn-secondary">
+            <i class="fas fa-arrow-left"></i> Назад к списку
+        </a>
+    </div>
+</div>
+{% endblock %}

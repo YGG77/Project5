@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+
+{% block title %}Профиль {{ user.username }} - Дневник путешествий{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-body text-center">
+                <div class="mb-3">
+                    <i class="fas fa-user-circle fa-5x text-primary"></i>
+                </div>
+                <h2>{{ user.username }}</h2>
+                <p class="text-muted">
+                    <i class="fas fa-envelope"></i> {{ user.email }}
+                </p>
+                <p class="text-muted">
+                    <i class="fas fa-calendar"></i> Зарегистрирован: {{ user.created_at.strftime('%d.%m.%Y') }}
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<h3 class="mb-4">Путешествия пользователя</h3>
+
+{% if entries %}
+    <div class="row">
+        {% for entry in entries %}
+        <div class="col-md-4">
+            <div class="card">
+                {% if entry.image_filename %}
+                    <img src="{{ url_for('static', filename='uploads/' + entry.image_filename) }}"
+                         class="card-img-top" alt="{{ entry.title }}">
+                {% else %}
+                    <div class="card-img-top bg-secondary d-flex align-items-center justify-content-center"
+                         style="height: 200px;">
+                        <i class="fas fa-mountain fa-3x text-white"></i>
+                    </div>
+                {% endif %}
+                <div class="card-body">
+                    <h5 class="card-title">{{ entry.title }}</h5>
+                    <p class="card-text text-muted">
+                        <i class="fas fa-map-marker-alt"></i> {{ entry.location }}
+                    </p>
+                    <p class="card-text">{{ entry.description[:100] }}...</p>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <small class="text-muted">
+                            {{ entry.created_at.strftime('%d.%m.%Y') }}
+                        </small>
+                        <a href="{{ url_for('entry_detail', entry_id=entry.id) }}"
+                           class="btn btn-sm btn-outline-primary">Подробнее</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <div class="text-center py-5">
+        <i class="fas fa-compass fa-4x text-muted mb-3"></i>
+        <h3>У пользователя пока нет записей</h3>
+        <p>Когда {{ user.username }} добавит путешествия, они появятся здесь.</p>
+    </div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% block title %}Главная - Дневник путешествий{% endblock %}
+
+{% block content %}
+<div class="text-center mb-5">
+    <h1 class="display-4">Добро пожаловать в Дневник путешествий!</h1>
+    <p class="lead">Делитесь своими приключениями и открывайте новые места</p>
+    {% if not current_user.is_authenticated %}
+        <a href="{{ url_for('register') }}" class="btn btn-primary btn-lg">Начать сейчас</a>
+    {% else %}
+        <a href="{{ url_for('create_entry') }}" class="btn btn-primary btn-lg">Добавить путешествие</a>
+    {% endif %}
+</div>
+
+<h2 class="mb-4">Последние путешествия</h2>
+
+{% if entries %}
+    <div class="row">
+        {% for entry in entries %}
+        <div class="col-md-4">
+            <div class="card">
+                {% if entry.image_filename %}
+                    <img src="{{ url_for('static', filename='uploads/' + entry.image_filename) }}" 
+                         class="card-img-top" alt="{{ entry.title }}">
+                {% else %}
+                    <div class="card-img-top bg-secondary d-flex align-items-center justify-content-center" 
+                         style="height: 200px;">
+                        <i class="fas fa-mountain fa-3x text-white"></i>
+                    </div>
+                {% endif %}
+                <div class="card-body">
+                    <h5 class="card-title">{{ entry.title }}</h5>
+                    <p class="card-text text-muted">
+                        <i class="fas fa-map-marker-alt"></i> {{ entry.location }}
+                    </p>
+                    <p class="card-text">{{ entry.description[:100] }}...</p>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <small class="text-muted">
+                            <i class="fas fa-user"></i> 
+                            {% if entry.user_ref %}
+                                {{ entry.user_ref.username }}
+                            {% else %}
+                                Неизвестный автор
+                            {% endif %}
+                        </small>
+                        <a href="{{ url_for('entry_detail', entry_id=entry.id) }}" 
+                           class="btn btn-sm btn-outline-primary">Подробнее</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    
+    <div class="text-center mt-4">
+        <a href="{{ url_for('view_entries') }}" class="btn btn-outline-primary btn-lg">Смотреть все путешествия</a>
+    </div>
+{% else %}
+    <div class="text-center py-5">
+        <i class="fas fa-compass fa-4x text-muted mb-3"></i>
+        <h3>Пока нет записей о путешествиях</h3>
+        <p>Будьте первым, кто поделится своим приключением!</p>
+        {% if not current_user.is_authenticated %}
+            <a href="{{ url_for('register') }}" class="btn btn-primary">Зарегистрироваться</a>
+        {% else %}
+            <a href="{{ url_for('create_entry') }}" class="btn btn-primary">Создать запись</a>
+        {% endif %}
+    </div>
+{% endif %}
+{% endblock %}
